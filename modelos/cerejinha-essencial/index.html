@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Aniversário da Alice · 1 aninho</title>
 <meta name="description" content="Você é nosso convidado! Sábado, 20 de março de 2027, às 16h.">
 <meta property="og:title" content="Aniversário da Alice · 1 aninho">
@@ -32,6 +32,16 @@
   .area:active{background:rgba(193,37,49,.10);transform:scale(.98)}
   .area:focus-visible{outline:3px solid rgba(193,37,49,.55);outline-offset:2px}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* Fundo xadrez cobrindo a tela toda (inclusive atrás das barras do iPhone) */
+  html{background-color:#fbe4e8!important;
+    background-image:linear-gradient(90deg,rgba(246,176,187,.36) 50%,transparent 0),linear-gradient(rgba(246,176,187,.36) 50%,transparent 0),linear-gradient(#fff,#fff)!important;
+    background-size:min(9.26vw,44.4px) min(9.26vw,44.4px)!important;background-position:max(0px,calc(50vw - 240px)) 0!important}
+  body{background:transparent!important;min-height:100vh;min-height:100lvh}
+  /* Continua o xadrez logo abaixo da última página, no mesmo encaixe da imagem */
+  main{display:flex;flex-direction:column;min-height:100vh;min-height:100lvh}
+  main>.resto{flex:1;min-height:0;--t:min(9.26vw,44.4px);
+    background-color:#fff;background-image:linear-gradient(90deg,rgba(246,176,187,.36) 50%,transparent 0),linear-gradient(rgba(246,176,187,.36) 50%,transparent 0);
+    background-size:var(--t) var(--t);background-position:0 calc(var(--fase,0) * var(--t) * -1)}
 </style>
 </head>
 <body>
@@ -46,6 +56,7 @@
     <a class="area" id="btn-insta" target="_blank" rel="noopener"
        style="left:32%;top:93.2%;width:36%;height:6.8%;border-radius:24px"><span class="sr">Feito com carinho por @invito.mio</span></a>
   </section>
+  <div class="resto" style="--fase:.2" aria-hidden="true"></div>
 </main>
 
 <script>
