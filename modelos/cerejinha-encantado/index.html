@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aniversário da Alice · 1 aninho</title>
+<meta name="description" content="Você é nosso convidado! Sábado, 20 de março de 2027, às 16h.">
+<meta property="og:title" content="Aniversário da Alice · 1 aninho">
+<meta property="og:description" content="Sábado, 20 de março de 2027, às 16h · Salão Jardim das Cerejas">
+<meta property="og:image" content="img/pagina-1.webp">
+<meta name="theme-color" content="#f9d3d9">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Dancing+Script:wght@600&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     INVITO MIO · Convite feito a partir do Canva
+     Para cada cliente: troque as imagens em img/ e edite CONVITE no fim do arquivo.
+     ============================================================ */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background-color:#fff;
+    background-image:linear-gradient(90deg,rgba(246,176,187,.36) 50%,transparent 0),linear-gradient(rgba(246,176,187,.36) 50%,transparent 0);
+    background-size:min(9.26vw,44.4px) min(9.26vw,44.4px);background-position:center top;overflow-x:clip}
+  body{display:flex;justify-content:center;-webkit-tap-highlight-color:transparent;font-family:'Poppins',system-ui,sans-serif}
+  main{width:100%;max-width:480px;container-type:inline-size}
+  .pagina{position:relative;width:100%;overflow:hidden;--u:calc(100cqw/1080)}
+  .pagina>img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+  .pagina>*:not(img), .rsvp>*{position:absolute}
+  .area{display:block;border-radius:999px;cursor:pointer;background:transparent;border:0;color:transparent;transition:background .15s,transform .15s}
+  .area:active{background:rgba(193,37,49,.12);transform:scale(.98)}
+  .area-insta{border-radius:calc(30*var(--u))}
+  .area:focus-visible,.seg:focus-visible{outline:3px solid rgba(193,37,49,.5);outline-offset:2px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* Formulário por cima do desenho do Canva */
+  .rsvp{position:absolute;inset:0}
+  .seg{border:0;border-radius:999px;font:400 calc(28*var(--u)) 'Poppins',sans-serif;background:#fce9ec;color:#c62f3a;cursor:pointer;transition:background .2s,color .2s}
+  .seg.sel{background:#c62f3a;color:#fff;font-weight:600}
+  .campo{border:0;border-radius:calc(24*var(--u));background:#fce9ec;color:#6b3b33;padding:0 calc(30*var(--u));
+    font:400 calc(26*var(--u)) 'Poppins',sans-serif;outline:none;-webkit-appearance:none;appearance:none}
+  .campo::placeholder{color:#b08a86;opacity:1}
+  .campo:focus{box-shadow:0 0 0 2px rgba(198,47,58,.35)}
+  .area-texto{padding:calc(22*var(--u)) calc(30*var(--u));resize:none;line-height:1.4}
+  .contador{display:flex;align-items:center;justify-content:space-between;border-radius:calc(24*var(--u));background:#fce9ec;
+    padding:0 calc(28*var(--u));}
+  .contador>*{transition:opacity .2s}
+  .contador button{width:calc(70*var(--u));height:100%;border:0;background:none;color:#6b3b33;font:400 calc(34*var(--u)) 'Poppins',sans-serif;cursor:pointer}
+  .contador output{font:400 calc(30*var(--u)) 'Poppins',sans-serif;color:#6b3b33;min-width:2ch;text-align:center}
+  .contador.off{pointer-events:none}.contador.off>*{opacity:.3}
+  .erro{animation:treme .4s;box-shadow:0 0 0 2px #c62f3a!important}
+  @keyframes treme{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+  #aviso{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:#c62f3a;color:#fff;font:500 14px 'Poppins',sans-serif;
+    padding:10px 20px;border-radius:99px;opacity:0;transition:.3s;z-index:60;pointer-events:none;box-shadow:0 8px 24px -8px rgba(160,30,40,.5)}
+  #aviso.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ===== Abertura: envelope ===== */
+  #abertura{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;cursor:pointer;
+    background-color:#fff;background-image:inherit;background-image:linear-gradient(90deg,rgba(246,176,187,.36) 50%,transparent 0),linear-gradient(rgba(246,176,187,.36) 50%,transparent 0);
+    background-size:min(9.26vw,44.4px) min(9.26vw,44.4px);background-position:center top;transition:opacity .9s ease .5s, visibility 0s 1.4s}
+  #abertura .env{position:relative;width:min(100vw,56.25vh,480px);aspect-ratio:1080/1920;--u:calc(min(100vw,56.25vh,480px)/1080);transition:transform 1.2s cubic-bezier(.6,-0.2,.3,1)}
+  #abertura .env img{width:100%;height:100%;display:block}
+  #abertura .selo,#abertura .pilula{position:absolute;pointer-events:none}
+  #abertura .selo{left:calc(488*var(--u));top:calc(960*var(--u));width:calc(104*var(--u));height:calc(104*var(--u));border-radius:50%;
+    box-shadow:0 0 0 0 rgba(242,96,108,.55);animation:pulsa 1.8s infinite}
+  #abertura .pilula{left:calc(382*var(--u));top:calc(1197*var(--u));width:calc(315*var(--u));height:calc(95*var(--u));border-radius:99px;
+    animation:brilho 1.8s infinite}
+  @keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(242,96,108,.55)}70%{box-shadow:0 0 0 calc(40*var(--u)) rgba(242,96,108,0)}100%{box-shadow:0 0 0 0 rgba(242,96,108,0)}}
+  @keyframes brilho{0%,100%{box-shadow:0 0 0 0 rgba(198,47,58,0)}50%{box-shadow:0 0 calc(30*var(--u)) calc(4*var(--u)) rgba(198,47,58,.25)}}
+  #abertura .env{animation:balanca 3s ease-in-out infinite}
+  @keyframes balanca{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.2deg) translateY(-4px)}}
+  body.aberto #abertura{opacity:0;visibility:hidden}
+  body.aberto #abertura .env{animation:none;transform:scale(1.6) translateY(-6%)}
+  body.aberto #abertura .selo{animation:estoura .5s forwards}
+  @keyframes estoura{to{transform:scale(1.6);opacity:0}}
+  body:not(.aberto){overflow:hidden}
+
+  /* ===== Páginas aparecendo ===== */
+  .revela{opacity:0;transform:translateY(36px) scale(.985);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1)}
+  .revela.visto{opacity:1;transform:none}
+
+  /* ===== Contagem regressiva ===== */
+  .contagem{padding:6cqw 7.2cqw 2cqw;--u:calc(100cqw/1080)}
+  .contagem .caixa{background:#fff;border:1px solid #f3b5bd;border-radius:calc(48*var(--u));padding:calc(36*var(--u)) calc(40*var(--u)) calc(44*var(--u));text-align:center;
+    box-shadow:0 20px 50px -30px rgba(160,60,70,.45)}
+  .contagem h2{font:600 calc(64*var(--u)) 'Dancing Script',cursive;color:#c62f3a;margin-bottom:calc(20*var(--u))}
+  .contagem .num{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(18*var(--u))}
+  .contagem .num div{background:#fce9ec;border-radius:calc(24*var(--u));padding:calc(18*var(--u)) 0}
+  .contagem b{display:block;font:500 calc(58*var(--u)) 'Cormorant Garamond',serif;color:#c62f3a;line-height:1.1}
+  .contagem small{font:400 calc(20*var(--u)) 'Poppins',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8f6a60}
+
+  /* ===== Cerejinhas caindo ===== */
+  #chuva{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+  #chuva i{position:absolute;top:-60px;display:block;animation:cai linear infinite;opacity:.9}
+  @keyframes cai{0%{transform:translate3d(0,-60px,0) rotate(0)}50%{transform:translate3d(28px,50vh,0) rotate(160deg)}100%{transform:translate3d(-12px,110vh,0) rotate(330deg)}}
+
+  /* ===== Música ===== */
+  #musica{position:fixed;right:16px;bottom:16px;z-index:45;width:48px;height:48px;border-radius:50%;border:0;background:#c62f3a;color:#fff;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -8px rgba(160,30,40,.6);cursor:pointer;opacity:0;transition:opacity .6s .8s}
+  body.aberto #musica{opacity:1}
+  #musica svg{width:22px;height:22px}
+  #musica.tocando{animation:gira 4s linear infinite}
+  #musica:not(.tocando)::after{content:'';position:absolute;width:30px;height:2px;background:#fff;transform:rotate(-45deg)}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){#chuva{display:none}.revela{transition:none;opacity:1;transform:none}#abertura .env,#abertura .selo,#abertura .pilula{animation:none}}
+
+</style>
+</head>
+<body>
+<div id="abertura" role="button" tabindex="0" aria-label="Toque para abrir o convite">
+  <div class="env"><img src="img/pagina-1.webp" width="1080" height="1920" alt="Envelope com selo de cera. Toque para abrir."><span class="selo"></span><span class="pilula"></span></div>
+</div>
+<div id="chuva" aria-hidden="true"></div>
+<button id="musica" type="button" aria-label="Tocar música"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+<main>
+  <section class="pagina revela"  style="aspect-ratio:1080/1920"><img src="img/pagina-2.webp" width="1080" height="1920" alt="Nossa cerejinha vai completar Alice, 1 aninho. Venha adoçar esse dia com a gente! Sábado, 20 de março de 2027, 16h. Festa no Salão Jardim das Cerejas, Rua das Flores, 123, Centro." decoding="async"><a class="area" id="btn-local" target="_blank" rel="noopener" style="left:calc(345*var(--u));top:calc(1551*var(--u));width:calc(390*var(--u));height:calc(74*var(--u))"><span class="sr">Ver localização</span></a><button class="area" id="btn-agenda" type="button" style="left:calc(348*var(--u));top:calc(1667*var(--u));width:calc(390*var(--u));height:calc(74*var(--u))"><span class="sr">Adicionar na agenda</span></button></section>
+  <section class="contagem revela" aria-label="Contagem regressiva"><div class="caixa"><h2>Faltam</h2><div class="num">
+    <div><b>0</b><small>dias</small></div><div><b>00</b><small>horas</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>seg</small></div></div></div></section>
+  <section class="pagina revela"  style="aspect-ratio:1080/1300"><img src="img/pagina-3.webp" width="1080" height="1300" alt="Confirme sua presença. Pedimos a gentileza de confirmar até 10/03." decoding="async">
+    <div class="rsvp">
+      <button class="seg sel" type="button" data-vai="sim" style="left:calc(230*var(--u));top:calc(420*var(--u));width:calc(300*var(--u));height:calc(80*var(--u))">Vou com certeza</button>
+      <button class="seg" type="button" data-vai="nao" style="left:calc(550*var(--u));top:calc(420*var(--u));width:calc(300*var(--u));height:calc(80*var(--u))">Não poderei ir</button>
+      <input class="campo" id="f-nome" type="text" autocomplete="name" placeholder="Ex.: Família Silva" aria-label="Nome da família ou convidado" style="left:calc(230*var(--u));top:calc(580*var(--u));width:calc(620*var(--u));height:calc(80*var(--u))"></input>
+      <div class="contador" id="c-adultos" style="left:calc(230*var(--u));top:calc(732*var(--u));width:calc(290*var(--u));height:calc(80*var(--u))">
+        <button type="button" data-d="-1" aria-label="Menos um adulto">−</button><output>1</output><button type="button" data-d="1" aria-label="Mais um adulto">+</button></div>
+      <div class="contador" id="c-criancas" style="left:calc(560*var(--u));top:calc(732*var(--u));width:calc(290*var(--u));height:calc(80*var(--u))">
+        <button type="button" data-d="-1" aria-label="Menos uma criança">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais uma criança">+</button></div>
+      <textarea class="campo area-texto" id="f-recado" placeholder="Restrição alimentar, recado para a família..." aria-label="Recado (opcional)" style="left:calc(230*var(--u));top:calc(882*var(--u));width:calc(620*var(--u));height:calc(140*var(--u))"></textarea>
+      <button class="area" id="btn-whats" type="button" style="left:calc(230*var(--u));top:calc(1045*var(--u));width:calc(620*var(--u));height:calc(80*var(--u))"><span class="sr">Confirmar pelo WhatsApp</span></button>
+    </div></section>
+  <section class="pagina revela"  style="aspect-ratio:1080/1400"><img src="img/pagina-4.webp" width="1080" height="1400" alt="Presentes: Roupinha tamanho 2, Calçado tamanho 22, Brinquedos educativos. Pix: festadaalice@email.com, Maria Souza." decoding="async"><button class="area" id="btn-pix" type="button" style="left:calc(340*var(--u));top:calc(1038*var(--u));width:calc(389*var(--u));height:calc(74*var(--u))"><span class="sr">Copiar chave Pix</span></button><a class="area area-insta" id="btn-insta" target="_blank" rel="noopener" style="left:calc(360*var(--u));top:calc(1200*var(--u));width:calc(360*var(--u));height:calc(135*var(--u))"><span class="sr">Feito com carinho por @invito.mio</span></a></section>
+</main>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script>
+/* ===== Dados do convite: edite só aqui ===== */
+const CONVITE = {
+  titulo: 'Aniversário da Alice 🍒',
+  festa: 'festa de 1 aninho da Alice',      // usado na mensagem do WhatsApp
+  inicio: '2027-03-20T16:00',               // AAAA-MM-DDTHH:MM (horário de Brasília)
+  duracaoHoras: 4,
+  local: 'Salão Jardim das Cerejas',
+  endereco: 'Rua das Flores, 123 - Centro',
+  mapsUrl: '',                              // link do Google Maps (vazio = busca pelo endereço)
+  whatsapp: '5545999999999',                // DDI + DDD + número, só dígitos
+  instagram: 'https://instagram.com/invito.mio',
+  pix: 'festadaalice@email.com',            // chave Pix copiada pelo botão
+  musicaUrl: ''                             // link .mp3 (vazio = caixinha de música "Parabéns pra você")
+};
+
+const pad = n => String(n).padStart(2,'0');
+const ini = new Date(CONVITE.inicio + ':00-03:00');
+const fim = new Date(ini.getTime() + CONVITE.duracaoHoras*3600e3);
+const utc = d => d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z';
+const ondeTexto = CONVITE.local + ', ' + CONVITE.endereco;
+const $ = s => document.querySelector(s);
+const aviso = (t) => { const a=$('#aviso'); a.textContent=t; a.classList.add('on'); clearTimeout(aviso.t); aviso.t=setTimeout(()=>a.classList.remove('on'),2600); };
+
+// Localização e Instagram
+$('#btn-local').href = CONVITE.mapsUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ondeTexto);
+$('#btn-insta').href = CONVITE.instagram;
+
+// Agenda: iPhone/iPad/Mac recebem arquivo .ics (Calendário); demais abrem o Google Agenda
+$('#btn-agenda').addEventListener('click', () => {
+  const apple = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+  if (apple) {
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invito Mio//Convite//PT','BEGIN:VEVENT',
+      'UID:'+Date.now()+'@invito.mio','DTSTAMP:'+utc(new Date()),'DTSTART:'+utc(ini),'DTEND:'+utc(fim),
+      'SUMMARY:'+CONVITE.titulo,'LOCATION:'+ondeTexto.replace(/,/g,'\\,'),
+      'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Lembrete','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const url = URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+    const a = document.createElement('a'); a.href=url; a.download='convite.ics';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000);
+  } else {
+    window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(CONVITE.titulo)
+      +'&dates='+utc(ini)+'/'+utc(fim)+'&location='+encodeURIComponent(ondeTexto),'_blank','noopener');
+  }
+});
+
+// Confirmação de presença
+let vai = 'sim';
+document.querySelectorAll('.seg').forEach(b => b.addEventListener('click', () => {
+  vai = b.dataset.vai;
+  document.querySelectorAll('.seg').forEach(x => x.classList.toggle('sel', x === b));
+  document.querySelectorAll('.contador').forEach(c => c.classList.toggle('off', vai === 'nao'));
+}));
+document.querySelectorAll('.contador').forEach(c => {
+  const out = c.querySelector('output'); const min = c.id === 'c-adultos' ? 1 : 0;
+  c.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    out.textContent = Math.max(min, Math.min(20, +out.textContent + (+b.dataset.d)));
+  }));
+});
+$('#btn-whats').addEventListener('click', () => {
+  const nome = $('#f-nome').value.trim(), recado = $('#f-recado').value.trim();
+  if (!nome) { const f=$('#f-nome'); f.classList.remove('erro'); void f.offsetWidth; f.classList.add('erro'); f.focus(); aviso('Escreva o nome da família 💕'); return; }
+  const ad = $('#c-adultos output').textContent, cr = $('#c-criancas output').textContent;
+  let msg = vai === 'sim'
+    ? `Olá! Confirmo presença na ${CONVITE.festa} 🍒\nFamília: ${nome}\nAdultos: ${ad}\nCrianças: ${cr}`
+    : `Olá! Infelizmente não poderemos ir à ${CONVITE.festa} 🍒\nFamília: ${nome}`;
+  if (recado) msg += `\nRecado: ${recado}`;
+  window.open('https://wa.me/' + CONVITE.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+
+// Copiar chave Pix
+$('#btn-pix').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(CONVITE.pix); }
+  catch(e){ const t=document.createElement('textarea'); t.value=CONVITE.pix; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  aviso('Chave Pix copiada! 🍒');
+});
+
+// Contagem regressiva
+const tic = () => {
+  let s = Math.max(0, Math.floor((ini - new Date())/1000));
+  const v = [Math.floor(s/86400), Math.floor(s%86400/3600), Math.floor(s%3600/60), s%60];
+  document.querySelectorAll('.contagem b').forEach((b,i) => b.textContent = i ? pad(v[i]) : v[i]);
+};
+tic(); setInterval(tic, 1000);
+
+// Páginas aparecendo ao rolar
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('visto'); obs.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll('.revela').forEach(el => obs.observe(el));
+
+// Cerejinhas e pétalas caindo
+const CEREJA = '<svg viewBox="0 0 40 48" width="W" height="H"><path d="M20 8 C12 0 3 3 5 9 C7 14 15 12 20 8Z M20 8 C28 0 37 3 35 9 C33 14 25 12 20 8Z" fill="#f6b3bd"/><path d="M20 10 C18 20 15 26 13 30 M20 10 C22 20 25 26 27 29" stroke="#6f9a5b" stroke-width="1.8" fill="none"/><circle cx="13" cy="37" r="8.5" fill="#d22e3b"/><circle cx="27" cy="36" r="8.5" fill="#c62f3a"/><ellipse cx="10" cy="34" rx="2.4" ry="1.5" fill="#fff" opacity=".6"/><ellipse cx="24" cy="33" rx="2.4" ry="1.5" fill="#fff" opacity=".6"/></svg>';
+const PETALA = '<svg viewBox="0 0 14 18" width="W" height="H"><ellipse cx="7" cy="9" rx="5.5" ry="8" fill="#f7b9c2"/></svg>';
+const CORACAO = '<svg viewBox="0 0 24 22" width="W" height="H"><path d="M12 21 C5 15 1 11 1 6.5 1 3 3.7 1 6.7 1 9 1 11 2.3 12 4.3 13 2.3 15 1 17.3 1 20.3 1 23 3 23 6.5 23 11 19 15 12 21Z" fill="#f8c5cc"/></svg>';
+function chuva(){
+  const box = $('#chuva'); const n = innerWidth < 500 ? 14 : 20;
+  for (let i=0;i<n;i++){
+    const el = document.createElement('i'); const r = Math.random();
+    const s = r < .35 ? 22 + Math.random()*10 : 12 + Math.random()*8;
+    el.innerHTML = (r < .35 ? CEREJA : r < .75 ? PETALA : CORACAO).replace('W', s).replace('H', s*1.2);
+    el.style.left = (Math.random()*100) + 'vw';
+    el.style.animationDuration = (9 + Math.random()*9) + 's';
+    el.style.animationDelay = (-Math.random()*14) + 's';
+    box.appendChild(el);
+  }
+}
+
+// Música: mp3 próprio (CONVITE.musicaUrl) ou caixinha de música tocando "Parabéns pra você"
+let ctx, tocando = false, timer, audio;
+const NOTAS = [['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],
+  ['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',3]];
+const FREQ = n => { const m={C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2}; return 440*Math.pow(2,(m[n[0]]+(+n[1]-4)*12)/12); };
+function nota(f, t, d){
+  [1,2.01,3.98].forEach((h,i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = f*h;
+    const v = [.22,.07,.03][i];
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t+.01); g.gain.exponentialRampToValueAtTime(.0001, t + Math.max(1.2, d*1.6));
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + Math.max(1.3, d*1.7));
+  });
+}
+function caixinha(){
+  const bpm = .42; let t = ctx.currentTime + .1;
+  NOTAS.forEach(([n,d]) => { nota(FREQ(n), t, d*bpm); t += d*bpm; });
+  timer = setTimeout(() => tocando && caixinha(), (t - ctx.currentTime + 1.2)*1000);
+}
+function liga(){
+  if (CONVITE.musicaUrl){ audio = audio || Object.assign(new Audio(CONVITE.musicaUrl),{loop:true}); audio.play(); }
+  else { ctx = ctx || new (window.AudioContext||window.webkitAudioContext)(); ctx.resume(); caixinha(); }
+  tocando = true; $('#musica').classList.add('tocando'); $('#musica').setAttribute('aria-label','Pausar música');
+}
+function desliga(){
+  tocando = false; clearTimeout(timer); if (audio) audio.pause(); if (ctx) ctx.suspend();
+  $('#musica').classList.remove('tocando'); $('#musica').setAttribute('aria-label','Tocar música');
+}
+$('#musica').addEventListener('click', () => { if (tocando){ desliga(); } else { if (ctx) ctx.resume(); liga(); } });
+
+// Abrir o envelope
+$('#abertura').addEventListener('click', () => {
+  if (document.body.classList.contains('aberto')) return;
+  document.body.classList.add('aberto');
+  try { liga(); } catch(e){}
+  chuva();
+  setTimeout(() => document.querySelectorAll('.revela').forEach((el,i) => { if (el.getBoundingClientRect().top < innerHeight) setTimeout(()=>el.classList.add('visto'), i*150); }), 700);
+  setTimeout(() => $('#abertura').remove(), 2000);
+}, {once:false});
+$('#abertura').addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') $('#abertura').click(); });
+
+</script>
+</body>
+</html>
