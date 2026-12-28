@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aniversário da Alice · 1 aninho</title>
+<meta name="description" content="Você é nosso convidado! Sábado, 20 de março de 2027, às 16h.">
+<meta property="og:title" content="Aniversário da Alice · 1 aninho">
+<meta property="og:description" content="Sábado, 20 de março de 2027, às 16h · Salão Jardim das Cerejas">
+<meta property="og:image" content="img/pagina-1.webp">
+<meta name="theme-color" content="#f9d3d9">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Dancing+Script:wght@600&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     INVITO MIO · Convite feito a partir do Canva
+     Para cada cliente: troque as imagens em img/ e edite CONVITE no fim do arquivo.
+     ============================================================ */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background-color:#fff;
+    background-image:linear-gradient(90deg,rgba(246,176,187,.36) 50%,transparent 0),linear-gradient(rgba(246,176,187,.36) 50%,transparent 0);
+    background-size:min(9.26vw,44.4px) min(9.26vw,44.4px);background-position:center top;overflow-x:clip}
+  body{display:flex;justify-content:center;-webkit-tap-highlight-color:transparent;font-family:'Poppins',system-ui,sans-serif}
+  main{width:100%;max-width:480px;container-type:inline-size}
+  .pagina{position:relative;width:100%;overflow:hidden;--u:calc(100cqw/1080)}
+  .pagina>img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+  .pagina>*:not(img), .rsvp>*{position:absolute}
+  .area{display:block;border-radius:999px;cursor:pointer;background:transparent;border:0;color:transparent;transition:background .15s,transform .15s}
+  .area:active{background:rgba(193,37,49,.12);transform:scale(.98)}
+  .area-insta{border-radius:calc(30*var(--u))}
+  .area:focus-visible,.seg:focus-visible{outline:3px solid rgba(193,37,49,.5);outline-offset:2px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* Formulário por cima do desenho do Canva */
+  .rsvp{position:absolute;inset:0}
+  .seg{border:0;border-radius:999px;font:400 calc(28*var(--u)) 'Poppins',sans-serif;background:#fce9ec;color:#c62f3a;cursor:pointer;transition:background .2s,color .2s}
+  .seg.sel{background:#c62f3a;color:#fff;font-weight:600}
+  .campo{border:0;border-radius:calc(24*var(--u));background:#fce9ec;color:#6b3b33;padding:0 calc(30*var(--u));
+    font:400 calc(26*var(--u)) 'Poppins',sans-serif;outline:none;-webkit-appearance:none;appearance:none}
+  .campo::placeholder{color:#b08a86;opacity:1}
+  .campo:focus{box-shadow:0 0 0 2px rgba(198,47,58,.35)}
+  .area-texto{padding:calc(22*var(--u)) calc(30*var(--u));resize:none;line-height:1.4}
+  .contador{display:flex;align-items:center;justify-content:space-between;border-radius:calc(24*var(--u));background:#fce9ec;
+    padding:0 calc(28*var(--u));}
+  .contador>*{transition:opacity .2s}
+  .contador button{width:calc(70*var(--u));height:100%;border:0;background:none;color:#6b3b33;font:400 calc(34*var(--u)) 'Poppins',sans-serif;cursor:pointer}
+  .contador output{font:400 calc(30*var(--u)) 'Poppins',sans-serif;color:#6b3b33;min-width:2ch;text-align:center}
+  .contador.off{pointer-events:none}.contador.off>*{opacity:.3}
+  .erro{animation:treme .4s;box-shadow:0 0 0 2px #c62f3a!important}
+  @keyframes treme{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+  #aviso{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:#c62f3a;color:#fff;font:500 14px 'Poppins',sans-serif;
+    padding:10px 20px;border-radius:99px;opacity:0;transition:.3s;z-index:60;pointer-events:none;box-shadow:0 8px 24px -8px rgba(160,30,40,.5)}
+  #aviso.on{opacity:1;transform:translate(-50%,0)}
+
+</style>
+</head>
+<body>
+<main>
+  <section class="pagina"  style="aspect-ratio:1080/1920"><img src="img/pagina-1.webp" width="1080" height="1920" alt="Nossa cerejinha vai completar Alice, 1 aninho. Venha adoçar esse dia com a gente! Sábado, 20 de março de 2027, 16h. Festa no Salão Jardim das Cerejas, Rua das Flores, 123, Centro." decoding="async"><a class="area" id="btn-local" target="_blank" rel="noopener" style="left:calc(345*var(--u));top:calc(1551*var(--u));width:calc(390*var(--u));height:calc(74*var(--u))"><span class="sr">Ver localização</span></a><button class="area" id="btn-agenda" type="button" style="left:calc(348*var(--u));top:calc(1667*var(--u));width:calc(390*var(--u));height:calc(74*var(--u))"><span class="sr">Adicionar na agenda</span></button></section>
+  <section class="pagina"  style="aspect-ratio:1080/1400"><img src="img/pagina-2.webp" width="1080" height="1400" alt="Confirme sua presença. Pedimos a gentileza de confirmar até 10/03." decoding="async">
+    <div class="rsvp">
+      <button class="seg sel" type="button" data-vai="sim" style="left:calc(230*var(--u));top:calc(420*var(--u));width:calc(300*var(--u));height:calc(80*var(--u))">Vou com certeza</button>
+      <button class="seg" type="button" data-vai="nao" style="left:calc(550*var(--u));top:calc(420*var(--u));width:calc(300*var(--u));height:calc(80*var(--u))">Não poderei ir</button>
+      <input class="campo" id="f-nome" type="text" autocomplete="name" placeholder="Ex.: Família Silva" aria-label="Nome da família ou convidado" style="left:calc(230*var(--u));top:calc(580*var(--u));width:calc(620*var(--u));height:calc(80*var(--u))"></input>
+      <div class="contador" id="c-adultos" style="left:calc(230*var(--u));top:calc(732*var(--u));width:calc(290*var(--u));height:calc(80*var(--u))">
+        <button type="button" data-d="-1" aria-label="Menos um adulto">−</button><output>1</output><button type="button" data-d="1" aria-label="Mais um adulto">+</button></div>
+      <div class="contador" id="c-criancas" style="left:calc(560*var(--u));top:calc(732*var(--u));width:calc(290*var(--u));height:calc(80*var(--u))">
+        <button type="button" data-d="-1" aria-label="Menos uma criança">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais uma criança">+</button></div>
+      <textarea class="campo area-texto" id="f-recado" placeholder="Restrição alimentar, recado para a família..." aria-label="Recado (opcional)" style="left:calc(230*var(--u));top:calc(882*var(--u));width:calc(620*var(--u));height:calc(140*var(--u))"></textarea>
+      <button class="area" id="btn-whats" type="button" style="left:calc(230*var(--u));top:calc(1045*var(--u));width:calc(620*var(--u));height:calc(80*var(--u))"><span class="sr">Confirmar pelo WhatsApp</span></button>
+    </div><a class="area area-insta" id="btn-insta" target="_blank" rel="noopener" style="left:calc(360*var(--u));top:calc(1215*var(--u));width:calc(360*var(--u));height:calc(135*var(--u))"><span class="sr">Feito com carinho por @invito.mio</span></a></section>
+</main>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script>
+/* ===== Dados do convite: edite só aqui ===== */
+const CONVITE = {
+  titulo: 'Aniversário da Alice 🍒',
+  festa: 'festa de 1 aninho da Alice',      // usado na mensagem do WhatsApp
+  inicio: '2027-03-20T16:00',               // AAAA-MM-DDTHH:MM (horário de Brasília)
+  duracaoHoras: 4,
+  local: 'Salão Jardim das Cerejas',
+  endereco: 'Rua das Flores, 123 - Centro',
+  mapsUrl: '',                              // link do Google Maps (vazio = busca pelo endereço)
+  whatsapp: '5545999999999',                // DDI + DDD + número, só dígitos
+  instagram: 'https://instagram.com/invito.mio'
+};
+
+const pad = n => String(n).padStart(2,'0');
+const ini = new Date(CONVITE.inicio + ':00-03:00');
+const fim = new Date(ini.getTime() + CONVITE.duracaoHoras*3600e3);
+const utc = d => d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z';
+const ondeTexto = CONVITE.local + ', ' + CONVITE.endereco;
+const $ = s => document.querySelector(s);
+const aviso = (t) => { const a=$('#aviso'); a.textContent=t; a.classList.add('on'); clearTimeout(aviso.t); aviso.t=setTimeout(()=>a.classList.remove('on'),2600); };
+
+// Localização e Instagram
+$('#btn-local').href = CONVITE.mapsUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ondeTexto);
+$('#btn-insta').href = CONVITE.instagram;
+
+// Agenda: iPhone/iPad/Mac recebem arquivo .ics (Calendário); demais abrem o Google Agenda
+$('#btn-agenda').addEventListener('click', () => {
+  const apple = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+  if (apple) {
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invito Mio//Convite//PT','BEGIN:VEVENT',
+      'UID:'+Date.now()+'@invito.mio','DTSTAMP:'+utc(new Date()),'DTSTART:'+utc(ini),'DTEND:'+utc(fim),
+      'SUMMARY:'+CONVITE.titulo,'LOCATION:'+ondeTexto.replace(/,/g,'\\,'),
+      'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Lembrete','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const url = URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+    const a = document.createElement('a'); a.href=url; a.download='convite.ics';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000);
+  } else {
+    window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(CONVITE.titulo)
+      +'&dates='+utc(ini)+'/'+utc(fim)+'&location='+encodeURIComponent(ondeTexto),'_blank','noopener');
+  }
+});
+
+// Confirmação de presença
+let vai = 'sim';
+document.querySelectorAll('.seg').forEach(b => b.addEventListener('click', () => {
+  vai = b.dataset.vai;
+  document.querySelectorAll('.seg').forEach(x => x.classList.toggle('sel', x === b));
+  document.querySelectorAll('.contador').forEach(c => c.classList.toggle('off', vai === 'nao'));
+}));
+document.querySelectorAll('.contador').forEach(c => {
+  const out = c.querySelector('output'); const min = c.id === 'c-adultos' ? 1 : 0;
+  c.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    out.textContent = Math.max(min, Math.min(20, +out.textContent + (+b.dataset.d)));
+  }));
+});
+$('#btn-whats').addEventListener('click', () => {
+  const nome = $('#f-nome').value.trim(), recado = $('#f-recado').value.trim();
+  if (!nome) { const f=$('#f-nome'); f.classList.remove('erro'); void f.offsetWidth; f.classList.add('erro'); f.focus(); aviso('Escreva o nome da família 💕'); return; }
+  const ad = $('#c-adultos output').textContent, cr = $('#c-criancas output').textContent;
+  let msg = vai === 'sim'
+    ? `Olá! Confirmo presença na ${CONVITE.festa} 🍒\nFamília: ${nome}\nAdultos: ${ad}\nCrianças: ${cr}`
+    : `Olá! Infelizmente não poderemos ir à ${CONVITE.festa} 🍒\nFamília: ${nome}`;
+  if (recado) msg += `\nRecado: ${recado}`;
+  window.open('https://wa.me/' + CONVITE.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+
+</script>
+</body>
+</html>
