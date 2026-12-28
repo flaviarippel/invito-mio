@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Aniversário da Alice · 1 aninho</title>
 <meta name="description" content="Você é nosso convidado! Sábado, 20 de março de 2027, às 16h.">
 <meta property="og:title" content="Aniversário da Alice · 1 aninho">
@@ -43,7 +43,11 @@
   .contador{display:flex;align-items:center;justify-content:space-between;border-radius:calc(24*var(--u));background:#fce9ec;
     padding:0 calc(28*var(--u));}
   .contador>*{transition:opacity .2s}
-  .contador button{width:calc(70*var(--u));height:100%;border:0;background:none;color:#6b3b33;font:400 calc(34*var(--u)) 'Poppins',sans-serif;cursor:pointer}
+  .contador button{flex:1;height:100%;border:0;background:none;color:#6b3b33;font:400 calc(38*var(--u)) 'Poppins',sans-serif;cursor:pointer;padding:0;touch-action:manipulation;-webkit-appearance:none;appearance:none;user-select:none;-webkit-user-select:none}
+  .contador button[data-d="-1"]{text-align:left}.contador button[data-d="1"]{text-align:right}
+  .contador button:active{color:#c62f3a}
+  .contador output{pointer-events:none}
+  button,input,textarea,a{touch-action:manipulation}
   .contador output{font:400 calc(30*var(--u)) 'Poppins',sans-serif;color:#6b3b33;min-width:2ch;text-align:center}
   .contador.off{pointer-events:none}.contador.off>*{opacity:.3}
   .erro{animation:treme .4s;box-shadow:0 0 0 2px #c62f3a!important}
@@ -52,6 +56,16 @@
   #aviso{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:#c62f3a;color:#fff;font:500 14px 'Poppins',sans-serif;
     padding:10px 20px;border-radius:99px;opacity:0;transition:.3s;z-index:60;pointer-events:none;box-shadow:0 8px 24px -8px rgba(160,30,40,.5)}
   #aviso.on{opacity:1;transform:translate(-50%,0)}
+  /* Fundo xadrez cobrindo a tela toda (inclusive atrás das barras do iPhone) */
+  html{background-color:#fbe4e8!important;
+    background-image:linear-gradient(90deg,rgba(246,176,187,.36) 50%,transparent 0),linear-gradient(rgba(246,176,187,.36) 50%,transparent 0),linear-gradient(#fff,#fff)!important;
+    background-size:min(9.26vw,44.4px) min(9.26vw,44.4px)!important;background-position:max(0px,calc(50vw - 240px)) 0!important}
+  body{background:transparent!important;min-height:100vh;min-height:100lvh}
+  /* Continua o xadrez logo abaixo da última página, no mesmo encaixe da imagem */
+  main{display:flex;flex-direction:column;min-height:100vh;min-height:100lvh}
+  main>.resto{flex:1;min-height:0;--t:min(9.26vw,44.4px);
+    background-color:#fff;background-image:linear-gradient(90deg,rgba(246,176,187,.36) 50%,transparent 0),linear-gradient(rgba(246,176,187,.36) 50%,transparent 0);
+    background-size:var(--t) var(--t);background-position:0 calc(var(--fase,0) * var(--t) * -1)}
 
   /* ===== Abertura: envelope ===== */
   #abertura{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;cursor:pointer;
@@ -128,6 +142,7 @@
       <button class="area" id="btn-whats" type="button" style="left:calc(230*var(--u));top:calc(1045*var(--u));width:calc(620*var(--u));height:calc(80*var(--u))"><span class="sr">Confirmar pelo WhatsApp</span></button>
     </div></section>
   <section class="pagina revela"  style="aspect-ratio:1080/1400"><img src="img/pagina-4.webp" width="1080" height="1400" alt="Presentes: Roupinha tamanho 2, Calçado tamanho 22, Brinquedos educativos. Pix: festadaalice@email.com, Maria Souza." decoding="async"><button class="area" id="btn-pix" type="button" style="left:calc(340*var(--u));top:calc(1038*var(--u));width:calc(389*var(--u));height:calc(74*var(--u))"><span class="sr">Copiar chave Pix</span></button><a class="area area-insta" id="btn-insta" target="_blank" rel="noopener" style="left:calc(360*var(--u));top:calc(1200*var(--u));width:calc(360*var(--u));height:calc(135*var(--u))"><span class="sr">Feito com carinho por @invito.mio</span></a></section>
+  <div class="resto" aria-hidden="true"></div>
 </main>
 <div id="aviso" role="status" aria-live="polite"></div>
 <script>
