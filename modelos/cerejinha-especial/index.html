@@ -88,8 +88,10 @@
 </main>
 <div id="aviso" role="status" aria-live="polite"></div>
 <script>
+document.documentElement.classList.add('js');
+if (/debug/.test(location.search)) window.addEventListener('error', function(e){ var p=document.createElement('pre'); p.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#fff;color:#c00;font:12px monospace;padding:8px;white-space:pre-wrap'; p.textContent='Erro: '+e.message+' (linha '+e.lineno+')'; document.body.appendChild(p); });
 /* ===== Dados do convite: edite só aqui ===== */
-const CONVITE = {
+var CONVITE = {
   titulo: 'Aniversário da Alice 🍒',
   festa: 'festa de 1 aninho da Alice',      // usado na mensagem do WhatsApp
   inicio: '2027-03-20T16:00',               // AAAA-MM-DDTHH:MM (horário de Brasília)
@@ -100,7 +102,8 @@ const CONVITE = {
   whatsapp: '5545999999999',                // DDI + DDD + número, só dígitos
   instagram: 'https://instagram.com/invito.mio'
 };
-
+</script>
+<script>
 const pad = n => String(n).padStart(2,'0');
 const ini = new Date(CONVITE.inicio + ':00-03:00');
 const fim = new Date(ini.getTime() + CONVITE.duracaoHoras*3600e3);
@@ -153,7 +156,7 @@ $('#btn-whats').addEventListener('click', () => {
   if (recado) msg += `\nRecado: ${recado}`;
   window.open('https://wa.me/' + CONVITE.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
 });
-
 </script>
+
 </body>
 </html>
