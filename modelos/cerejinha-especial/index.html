@@ -7,10 +7,17 @@
 <meta name="description" content="Você é nosso convidado! Sábado, 20 de março de 2027, às 16h.">
 <meta property="og:title" content="Aniversário da Alice · 1 aninho">
 <meta property="og:description" content="Sábado, 20 de março de 2027, às 16h · Salão Jardim das Cerejas">
-<meta property="og:image" content="img/pagina-1.webp">
+<meta property="og:image" content="https://flaviarippel.github.io/invito-mio/modelos/cerejinha-especial/img/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Convite de aniversário da Alice, 1 aninho, tema Cerejinha">
+<meta property="og:url" content="https://flaviarippel.github.io/invito-mio/modelos/cerejinha-especial/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f9d3d9">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Dancing+Script:wght@600&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Dancing+Script:wght@600&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>
   /* ============================================================
      INVITO MIO · Convite feito a partir do Canva
@@ -89,7 +96,12 @@
 <div id="aviso" role="status" aria-live="polite"></div>
 <script>
 document.documentElement.classList.add('js');
-if (/debug/.test(location.search)) window.addEventListener('error', function(e){ var p=document.createElement('pre'); p.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#fff;color:#c00;font:12px monospace;padding:8px;white-space:pre-wrap'; p.textContent='Erro: '+e.message+' (linha '+e.lineno+')'; document.body.appendChild(p); });
+if (/debug/.test(location.search)) {
+  window.__dbg = function(t){ var p=document.getElementById('dbg'); if(!p){ p=document.createElement('pre'); p.id='dbg'; p.style.cssText='position:fixed;top:0;left:0;right:0;z-index:999;background:#fffbe6;color:#333;font:11px monospace;padding:6px 8px;white-space:pre-wrap;max-height:40vh;overflow:auto;pointer-events:none'; (document.body||document.documentElement).appendChild(p); } p.textContent += t+String.fromCharCode(10); };
+  window.addEventListener('error', function(e){ __dbg('ERRO: '+e.message+' (linha '+e.lineno+')'); });
+  document.addEventListener('DOMContentLoaded', function(){ __dbg('JavaScript ativo ✓  v6'); __dbg(navigator.userAgent.slice(0,90)); });
+  ['touchstart','click','change'].forEach(function(ev){ document.addEventListener(ev, function(e){ var t=e.target; __dbg(ev+' → '+(t.id||t.tagName)); }, true); });
+}
 /* ===== Dados do convite: edite só aqui ===== */
 var CONVITE = {
   titulo: 'Aniversário da Alice 🍒',
